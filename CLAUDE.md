@@ -71,8 +71,9 @@ See [PHILOSOPHY.md](PHILOSOPHY.md) for the full rationale; the mechanical rules:
 - All Composable functions accept a `modifier: Modifier = Modifier` parameter as their first
   optional parameter and propagate it to their outermost layout component.
 - Avoid extension functions; prefer member functions or top-level private functions. Exception:
-  extensions that are part of the Composable Presenter pattern itself (`launchUseCase`) or Ktor's
-  own reified-generic bridging pattern (`ApiClient.get<T>()`/`post<T>()`).
+  extensions that are part of the Composable Presenter pattern itself (`launchUseCase`) or
+  reified-generic bridging (`ApiClient.get<T>()`/`post<T>()`, which capture the response type as a
+  stdlib `KType`).
 - One composable per file, with one exception: `:ui-compose`'s CompositionLocal-driven components
   deliberately bundle a sealed `Style` + `CompositionLocal` + provider composable + the component
   itself in one file (see [PHILOSOPHY.md](PHILOSOPHY.md)) — this is a documented exception, not a

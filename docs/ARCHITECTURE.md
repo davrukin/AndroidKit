@@ -23,8 +23,10 @@ force every design-system atom to accept a `UiModel`.
 
 ### `:networking`
 
-`domain`: `ApiClient` (`get<T>`/`post<T>`, reified sugar bridging to Ktor's `TypeInfo` the same way
-Ktor's own `HttpClient.get<T>()` does internally), `NetworkResult<T>` (`Success`/`Error`),
+`domain`: `ApiClient` (`get<T>`/`post<T>`, reified sugar capturing the response type as a stdlib
+`KType` — deliberately not a Ktor type, so the contract stays free of the underlying HTTP
+technology; the `data` adapter converts to Ktor's `TypeInfo` at the boundary), `NetworkResult<T>`
+(`Success`/`Error`),
 `NetworkFailure` (`Io`/`HttpError`/`Serialization`), `NetworkConfig`. `data` (`internal`):
 `KtorApiClient`, built on Ktor's OkHttp engine (interceptors/connection pooling — the
 production-appropriate choice over the bare Android engine). Public factory:

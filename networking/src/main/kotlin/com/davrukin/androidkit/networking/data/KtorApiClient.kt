@@ -19,6 +19,8 @@ import io.ktor.util.reflect.TypeInfo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+import kotlin.reflect.KClass
+import kotlin.reflect.KType
 
 /**
  * Adapts Ktor's [HttpClient] (OkHttp engine) to the [ApiClient] contract. Never exported - obtain
@@ -31,7 +33,7 @@ internal class KtorApiClient(
 
     override suspend fun get(
         path: String,
-        responseType: TypeInfo,
+        responseType: KType,
         queryParams: Map<String, String>,
     ): NetworkResult<Any?> {
         return execute(responseType) {
@@ -45,7 +47,7 @@ internal class KtorApiClient(
     override suspend fun post(
         path: String,
         body: Any?,
-        responseType: TypeInfo,
+        responseType: KType,
     ): NetworkResult<Any?> {
         return execute(responseType) {
             httpClient.request(path) {
@@ -62,9 +64,12 @@ internal class KtorApiClient(
     }
 
     private suspend fun execute(
-        responseType: TypeInfo,
+        responseType: KType,
         block: suspend () -> HttpResponse,
     ): NetworkResult<Any?> {
+        // The domain contract carries stdlib KType; Ktor's TypeInfo is constructed here, at the
+        // adapter boundary, so no Ktor type ever appears in the public API.
+        val ktorType = TypeInfo(responseType.classifier as KClass<*>, responseType)
         return withContext(dispatcher) {
             try {
                 val response = block()
@@ -74,7 +79,7 @@ internal class KtorApiClient(
                         NetworkFailure.HttpError(statusCode = response.status.value, body = errorBody),
                     )
                 }
-                NetworkResult.Success(response.body(responseType))
+                NetworkResult.Success(response.body(ktorType))
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (serialization: JsonConvertException) {

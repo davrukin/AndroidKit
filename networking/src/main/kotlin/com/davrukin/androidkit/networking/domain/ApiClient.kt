@@ -1,37 +1,41 @@
 package com.davrukin.androidkit.networking.domain
 
-import io.ktor.util.reflect.TypeInfo
-import io.ktor.util.reflect.typeInfo
+import kotlin.reflect.KType
+import kotlin.reflect.typeOf
 
 /**
  * A typed HTTP client. Callers get [NetworkResult] back instead of a thrown exception, so failure
  * handling stays exhaustive. Obtain an instance via `AndroidKitHttpClient.create`.
+ *
+ * Response types travel as stdlib [KType] (not a Ktor type) so this contract stays free of the
+ * underlying HTTP technology - swapping the engine behind the factory can never break a consumer
+ * compiled against this interface.
  */
 interface ApiClient {
 
     suspend fun get(
         path: String,
-        responseType: TypeInfo,
+        responseType: KType,
         queryParams: Map<String, String> = emptyMap(),
     ): NetworkResult<Any?>
 
     suspend fun post(
         path: String,
         body: Any?,
-        responseType: TypeInfo,
+        responseType: KType,
     ): NetworkResult<Any?>
 }
 
 /**
- * Reified sugar over [ApiClient.get] - bridges to the non-generic member the same way Ktor's own
- * `HttpClient.get<T>()` bridges to [io.ktor.util.reflect.TypeInfo] internally.
+ * Reified sugar over [ApiClient.get] - captures the response type as a [KType] the same way
+ * `kotlinx.serialization` and Ktor capture generics internally.
  */
 suspend inline fun <reified T> ApiClient.get(
     path: String,
     queryParams: Map<String, String> = emptyMap(),
 ): NetworkResult<T> {
     @Suppress("UNCHECKED_CAST")
-    return get(path, typeInfo<T>(), queryParams) as NetworkResult<T>
+    return get(path, typeOf<T>(), queryParams) as NetworkResult<T>
 }
 
 /**
@@ -39,5 +43,5 @@ suspend inline fun <reified T> ApiClient.get(
  */
 suspend inline fun <reified T> ApiClient.post(path: String, body: Any?): NetworkResult<T> {
     @Suppress("UNCHECKED_CAST")
-    return post(path, body, typeInfo<T>()) as NetworkResult<T>
+    return post(path, body, typeOf<T>()) as NetworkResult<T>
 }
