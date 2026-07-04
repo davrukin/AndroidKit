@@ -26,3 +26,4 @@ dependencyResolutionManagement {
 rootProject.name = "AndroidKit"
 include(":app")
 include(":di")
+include(":presentation-core")
