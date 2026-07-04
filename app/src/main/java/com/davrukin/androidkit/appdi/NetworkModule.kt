@@ -1,5 +1,6 @@
 package com.davrukin.androidkit.appdi
 
+import com.davrukin.androidkit.BuildConfig
 import com.davrukin.androidkit.di.IoDispatcher
 import com.davrukin.androidkit.networking.AndroidKitHttpClient
 import com.davrukin.androidkit.networking.domain.ApiClient
@@ -22,7 +23,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideApiClient(@IoDispatcher ioDispatcher: CoroutineDispatcher): ApiClient {
-        val config = NetworkConfig(baseUrl = "https://api.adviceslip.com", enableLogging = true)
+        val config = NetworkConfig(
+            baseUrl = "https://api.adviceslip.com",
+            enableLogging = BuildConfig.DEBUG,
+        )
         return AndroidKitHttpClient.create(config = config, dispatcher = ioDispatcher)
     }
 }

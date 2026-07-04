@@ -10,16 +10,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import com.davrukin.androidkit.R
+import com.davrukin.androidkit.appcomponents.AndroidKitSampleButton
+import com.davrukin.androidkit.appcomponents.AndroidKitSampleLoadingIndicator
 import com.davrukin.androidkit.presentation.EventHandler
 import com.davrukin.androidkit.presentation.greeting.GreetingUiModel
-import com.davrukin.androidkit.ui.components.LoadingIndicator
+import com.davrukin.androidkit.ui.theme.LocalAndroidKitDimens
 
 /**
  * A pure renderer: state flows down via [model], events flow up via [model]'s event handler.
- * Calls the app's own [AndroidKitSampleButton] wrapper, never `:ui-compose`'s `AndroidKitButton`
- * directly.
+ * Calls only the app's own `appcomponents` wrappers, never `:ui-compose` components directly.
  */
 @Composable
 fun GreetingScreen(
@@ -27,15 +29,16 @@ fun GreetingScreen(
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val dimens = LocalAndroidKitDimens.current
     Scaffold(modifier = modifier) { innerPadding ->
         if (model.isLoading) {
-            LoadingIndicator(modifier = Modifier.padding(innerPadding))
+            AndroidKitSampleLoadingIndicator(modifier = Modifier.padding(innerPadding))
         } else {
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
                     .fillMaxSize()
-                    .padding(24.dp),
+                    .padding(dimens.spacingExtraLarge),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -44,14 +47,14 @@ fun GreetingScreen(
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 AndroidKitSampleButton(
-                    text = "Refresh",
+                    text = stringResource(R.string.greeting_refresh),
                     onClick = { model.eventHandler.onEvent(GreetingUiModel.Event.Refresh) },
-                    modifier = Modifier.padding(top = 16.dp),
+                    modifier = Modifier.padding(top = dimens.spacingLarge),
                 )
                 AndroidKitSampleButton(
-                    text = "About",
+                    text = stringResource(R.string.greeting_about),
                     onClick = onOpenAbout,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = dimens.spacingMedium),
                 )
             }
         }

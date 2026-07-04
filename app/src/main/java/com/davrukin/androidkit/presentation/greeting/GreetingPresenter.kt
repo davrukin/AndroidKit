@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.davrukin.androidkit.analytics.domain.Logger
 import com.davrukin.androidkit.domain.usecase.RefreshGreetingUseCase
@@ -26,14 +27,22 @@ class GreetingPresenter @Inject constructor(
 
     @Composable
     override fun present(params: Unit): GreetingUiModel {
-        var greeting by remember { mutableStateOf("") }
-        var isLoading by remember { mutableStateOf(true) }
-        var refreshCount by remember { mutableIntStateOf(0) }
+        // rememberSaveable so the fetched greeting survives rotation (CLAUDE.md:
+        // rotation-survivable UI state uses rememberSaveable). fetchedCount tracks which
+        // refreshCount was last satisfied, so recreation restores the greeting without
+        // refetching, while a Refresh event (refreshCount != fetchedCount) still does.
+        var greeting by rememberSaveable { mutableStateOf("") }
+        var refreshCount by rememberSaveable { mutableIntStateOf(0) }
+        var fetchedCount by rememberSaveable { mutableIntStateOf(-1) }
+        var isLoading by remember { mutableStateOf(fetchedCount != refreshCount) }
 
         LaunchedEffect(refreshCount) {
-            isLoading = true
-            greeting = refreshGreeting()
-            logger.d(LOG_TAG, "Fetched greeting: $greeting")
+            if (fetchedCount != refreshCount) {
+                isLoading = true
+                greeting = refreshGreeting()
+                logger.d(LOG_TAG, "Fetched greeting: $greeting")
+                fetchedCount = refreshCount
+            }
             isLoading = false
         }
 

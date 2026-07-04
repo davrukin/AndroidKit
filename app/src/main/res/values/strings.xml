@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">AndroidKit</string>
+    <string name="greeting_refresh">Refresh</string>
+    <string name="greeting_about">About</string>
+    <string name="about_back">Back</string>
+    <string name="about_blurb">AndroidKit sample app — demonstrates di, networking, storage, analytics, presentation-core, ui-compose, and navigation together.</string>
 </resources>

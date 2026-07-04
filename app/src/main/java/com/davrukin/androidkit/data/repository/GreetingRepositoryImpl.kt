@@ -22,7 +22,7 @@ private const val DEFAULT_GREETING = "Hello from AndroidKit!"
 internal class GreetingRepositoryImpl @Inject constructor(
     private val apiClient: ApiClient,
     private val keyValueStore: KeyValueStore,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : GreetingRepository {
 
     override suspend fun fetchGreeting(): String {

@@ -10,36 +10,38 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.davrukin.androidkit.ui.components.AndroidKitCard
-import com.davrukin.androidkit.ui.greeting.AndroidKitSampleButton
+import androidx.compose.ui.res.stringResource
+import com.davrukin.androidkit.R
+import com.davrukin.androidkit.appcomponents.AndroidKitSampleButton
+import com.davrukin.androidkit.appcomponents.AndroidKitSampleCard
+import com.davrukin.androidkit.ui.theme.LocalAndroidKitDimens
 
 /**
  * A second destination, proving `:navigation`'s multi-screen `AndroidKitNavHost` wiring.
  */
 @Composable
 fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val dimens = LocalAndroidKitDimens.current
     Scaffold(modifier = modifier) { innerPadding ->
         Column(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .padding(24.dp),
+                .padding(dimens.spacingExtraLarge),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            AndroidKitCard {
+            AndroidKitSampleCard {
                 Text(
-                    text = "AndroidKit sample app - demonstrates di, networking, storage, " +
-                        "analytics, presentation-core, ui-compose, and navigation together.",
+                    text = stringResource(R.string.about_blurb),
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(dimens.spacingLarge),
                 )
             }
             AndroidKitSampleButton(
-                text = "Back",
+                text = stringResource(R.string.about_back),
                 onClick = onBack,
-                modifier = Modifier.padding(top = 16.dp),
+                modifier = Modifier.padding(top = dimens.spacingLarge),
             )
         }
     }
