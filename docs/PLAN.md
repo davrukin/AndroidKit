@@ -96,6 +96,31 @@ Recorded here for traceability, not just in chat history:
 Adjacent steps may be squashed/split slightly during implementation if a module ends up trivial or
 needs a fixup commit — the ordering/count is a guide, not a hard contract.
 
+## Post-build code review (2026-07-04)
+
+A full critical review of the initial 17 commits found and fixed, in order of severity:
+
+1. **P1** `ApiClient.post` never set `contentType(Application.Json)`, so ContentNegotiation would
+   not serialize any `@Serializable` body — every real `post` call would have failed at runtime.
+   Fixed + `KtorApiClientTest` (Ktor MockEngine, 4 tests) added as regression coverage.
+2. **P1** `AndroidKitStorage.createKeyValueStore` built a new DataStore per call; a second call
+   with the same name crashes DataStore ("multiple DataStores active for the same file"). Now
+   memoized per name + `AndroidKitStorageTest` (Robolectric) added.
+3. **P2** `ErrorState` hardcoded English `"Retry"` — now a required `retryLabel` parameter.
+4. **P2** `:networking` declared `ACCESS_NETWORK_STATE` that nothing used — removed.
+5. **P2** `AndroidKitHttpClient.create`'s app-scoped lifetime expectation documented (no close
+   API; create once as a singleton).
+6. **P3** Sample app brought up to gold standard (flagged directly by the user): all `:ui-compose`
+   components wrapped behind app-owned `appcomponents/` wrappers (screens have zero direct
+   `ui.components` imports), `rememberSaveable` for rotation-survivable presenter state, strings
+   moved to resources, dp literals replaced with `LocalAndroidKitDimens`, Ktor logging gated on
+   `BuildConfig.DEBUG`.
+7. **P3** Dead `appcompat`/`material` catalog entries removed.
+
+Accepted without change (with rationale): broad `Exception`→`Io` mapping in `KtorApiClient`,
+`fillMaxSize()` in full-screen state components, convention-plugin namespace vs. package
+mismatch, DataStore write failures propagating, and the AGP/Hilt/KSP pins already logged below.
+
 ## Deviations log
 
 - `libs.versions.toml` was committed ahead of the `build-logic` convention plugins (swapping the
