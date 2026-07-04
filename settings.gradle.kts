@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "AndroidKit"
 include(":app")
+include(":di")

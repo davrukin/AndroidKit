@@ -21,7 +21,7 @@ navigationCompose = "2.9.8"
 
 kotlinxCoroutines = "1.10.2"
 
-ktlint = "13.1.0"
+ktlint = "14.0.1"
 detekt = "1.23.8"
 composeRules = "0.6.0"
 
@@ -74,6 +74,12 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 molecule-runtime = { group = "app.cash.molecule", name = "molecule-runtime", version.ref = "molecule" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+
+# Gradle plugin artifacts (for build-logic's own classpath, not applied directly by feature modules)
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+ktlint-gradlePlugin = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle", version.ref = "ktlint" }
+detekt-gradlePlugin = { group = "io.gitlab.arturbosch.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
