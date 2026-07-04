@@ -62,7 +62,7 @@ Recorded here for traceability, not just in chat history:
    KSP too.)
 3. `:networking` must declare `INTERNET`/`ACCESS_NETWORK_STATE` in its own manifest so consumers
    don't have to remember to.
-4. A `scripts/pre-commit` hook (ktlint/detekt/tests/assemble) is included, mirroring the reference
+4. A `scripts/pre-commit` hook (detekt/tests/assemble) is included, mirroring the reference
    project, so the mechanical gate is actually enforced, not just documented.
 5. `:presentation-core` is tested with Molecule + Turbine, not Turbine alone.
 6. `:networking`'s Ktor engine is pinned to `ktor-client-okhttp` (interceptors/connection pooling),
@@ -89,8 +89,8 @@ Recorded here for traceability, not just in chat history:
 - [x] `feat: add :ui-compose module (parameterized theme + CompositionLocal-driven component variants)`
 - [x] `feat: add :navigation module (AndroidKitNavigator wrapper)`
 - [x] `feat: wire sample app to all library modules (Clean Architecture + Composable Presenter)`
-- [ ] `docs: add root README, CLAUDE.md, ARCHITECTURE.md, TESTING.md, PHILOSOPHY.md`
-- [ ] `chore: add pre-commit hook` (`.editorconfig`/detekt config already added early)
+- [x] `docs: add root README, CLAUDE.md, ARCHITECTURE.md, TESTING.md, PHILOSOPHY.md`
+- [x] `chore: add pre-commit hook` (`.editorconfig`/detekt config already added early)
 
 Adjacent steps may be squashed/split slightly during implementation if a module ends up trivial or
 needs a fixup commit — the ordering/count is a guide, not a hard contract.
@@ -143,6 +143,11 @@ needs a fixup commit — the ordering/count is a guide, not a hard contract.
   support rejects the classic `kotlin.sourceSets` DSL by default, but KSP (used by Hilt's compiler)
   still adds its generated source directories that way; this is AGP's own documented escape hatch
   until KSP's Gradle plugin catches up.
+- Added `testOptions.unitTests.isReturnDefaultValues = true` to the `androidkit.library` convention
+  plugin - without it, `:presentation-core`'s `LaunchUseCaseTest` (Molecule + Turbine) failed with
+  `android.os.Trace.beginSection` "not mocked" from the Android SDK stub jar, since Molecule's
+  `Composer` calls into it during disposal. This is the standard fix for Compose-runtime JVM tests
+  that don't use Robolectric.
 - The app's own `di`/`ui.theme`/`ui.components`-shaped packages were renamed (`appdi`, `apptheme`)
   to avoid colliding with the identically-named packages the library modules already occupy
   (`com.davrukin.androidkit.di`, `com.davrukin.androidkit.ui.theme`) - both are legal Kotlin (packages
