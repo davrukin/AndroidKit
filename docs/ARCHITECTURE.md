@@ -29,8 +29,9 @@ Ktor's own `HttpClient.get<T>()` does internally), `NetworkResult<T>` (`Success`
 `KtorApiClient`, built on Ktor's OkHttp engine (interceptors/connection pooling — the
 production-appropriate choice over the bare Android engine). Public factory:
 `AndroidKitHttpClient.create(config, dispatcher = Dispatchers.IO)`. Declares
-`INTERNET`/`ACCESS_NETWORK_STATE` in its own manifest, merged automatically into any consumer's
-manifest. No Gradle dependency on `:di` — the factory takes a plain `CoroutineDispatcher`
+`INTERNET` in its own manifest, merged automatically into any consumer's manifest
+(`ACCESS_NETWORK_STATE` was originally declared too, but removed in code review - nothing in the
+module monitors connectivity, so it was permission bloat for every consumer). No Gradle dependency on `:di` — the factory takes a plain `CoroutineDispatcher`
 parameter instead, so `:networking` has zero required inter-module dependencies (a consuming app
 wires `:di`'s qualified dispatcher into the `create(...)` call at its own Hilt `@Provides` site).
 

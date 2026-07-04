@@ -60,8 +60,9 @@ Recorded here for traceability, not just in chat history:
    `:di` itself needs `ksp` + `hilt-android-compiler`, not just `hilt-android` - see the deviations
    log. Only `app` runs the Hilt Gradle plugin, but any module declaring its own `@Module` needs
    KSP too.)
-3. `:networking` must declare `INTERNET`/`ACCESS_NETWORK_STATE` in its own manifest so consumers
-   don't have to remember to.
+3. `:networking` must declare `INTERNET` in its own manifest so consumers don't have to remember
+   to. (`ACCESS_NETWORK_STATE` was originally included too, then removed in the post-build code
+   review - nothing in the module monitors connectivity.)
 4. A `scripts/pre-commit` hook (detekt/tests/assemble) is included, mirroring the reference
    project, so the mechanical gate is actually enforced, not just documented.
 5. `:presentation-core` is tested with Molecule + Turbine, not Turbine alone.

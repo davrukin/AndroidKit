@@ -14,6 +14,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
@@ -28,6 +29,7 @@ private data class RequestDto(val name: String)
 @Serializable
 private data class ResponseDto(val id: Int)
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class KtorApiClientTest {
 
     private var lastRequest: HttpRequestData? = null

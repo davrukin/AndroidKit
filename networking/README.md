@@ -1,8 +1,7 @@
 # :networking
 
-A typed HTTP client backed by Ktor (OkHttp engine). Declares `INTERNET` and
-`ACCESS_NETWORK_STATE` in its own manifest, merged automatically into any consuming app - you
-don't need to add them yourself.
+A typed HTTP client backed by Ktor (OkHttp engine). Declares `INTERNET` in its own manifest,
+merged automatically into any consuming app - you don't need to add it yourself.
 
 ## Public API
 
