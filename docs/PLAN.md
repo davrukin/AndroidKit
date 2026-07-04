@@ -116,6 +116,10 @@ needs a fixup commit — the ordering/count is a guide, not a hard contract.
 - Uses `com.android.build.api.dsl.LibraryExtension` (not the older
   `com.android.build.gradle.LibraryExtension`) in the convention plugin - the public type this AGP
   alpha actually registers under.
+- Added `naming > MatchingDeclarationName: active: false` to `config/detekt/detekt.yml` -
+  `:ui-compose` component files deliberately bundle a sealed `Style` + `CompositionLocal` +
+  provider composable + the component itself in one file (the documented four-part pattern), so
+  the file name legitimately won't match a single top-level declaration name.
 - **Dropped AGP from the alpha `9.3.0-alpha11` to stable `9.2.1`, and dropped the
   `org.jlleitschuh.gradle.ktlint` plugin entirely in favor of detekt's `detekt-formatting`
   ruleset.** This AGP series wires Kotlin support into `com.android.library` directly without

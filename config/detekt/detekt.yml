@@ -49,6 +49,9 @@ naming:
     active: true
     ignoreAnnotated:
       - 'Composable'
+  MatchingDeclarationName:
+    active: false # ui-compose's CompositionLocal-driven components deliberately bundle a
+                  # sealed Style + CompositionLocal + provider + component in one file.
 
 exceptions:
   TooGenericExceptionCaught:
