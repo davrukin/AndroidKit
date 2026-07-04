@@ -1,6 +1,7 @@
 package com.davrukin.androidkit.storage.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import app.cash.turbine.test
 import com.davrukin.androidkit.storage.domain.KeyValueStore
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -58,6 +59,21 @@ class DataStoreKeyValueStoreTest {
         keyValueStore.remove("username")
 
         assertEquals("fallback", keyValueStore.getString("username", default = "fallback"))
+    }
+
+    @Test
+    fun `observeString emits the default then each written value`() = runTest {
+        keyValueStore.observeString("watched", default = "none").test {
+            assertEquals("none", awaitItem())
+
+            keyValueStore.putString("watched", "first")
+            assertEquals("first", awaitItem())
+
+            keyValueStore.putString("watched", "second")
+            assertEquals("second", awaitItem())
+
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 
     @Test

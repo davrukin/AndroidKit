@@ -39,7 +39,7 @@ for anything presentation-shaped. See [PHILOSOPHY.md](../PHILOSOPHY.md) for the 
 |---|---|---|
 | `:di` | Hilt dispatcher/scope qualifiers | — |
 | `:presentation-core` | Composable Presenter contract | — |
-| `:networking` | Ktor-backed `ApiClient` | `:di` |
+| `:networking` | Ktor-backed `ApiClient` | — |
 | `:storage` | DataStore-backed `KeyValueStore` | — |
 | `:analytics` | `AnalyticsTracker` / `Logger` | — |
 | `:ui-compose` | Theme + design-system components | — |

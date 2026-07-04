@@ -4,7 +4,6 @@ kotlin = "2.2.10"
 ksp = "2.2.10-2.0.2"
 
 coreKtx = "1.19.0"
-lifecycleRuntimeKtx = "2.10.0"
 activityCompose = "1.13.0"
 
 composeBom = "2026.02.01"
@@ -28,12 +27,10 @@ junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 molecule = "2.2.0"
 turbine = "1.2.1"
-mockk = "1.14.6"
 robolectric = "4.16.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -73,7 +70,6 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "j
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 molecule-runtime = { group = "app.cash.molecule", name = "molecule-runtime", version.ref = "molecule" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
-mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 
 # Gradle plugin artifacts (for build-logic's own classpath, not applied directly by feature modules)

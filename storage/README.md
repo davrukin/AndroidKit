@@ -12,7 +12,10 @@ covers the "simple settings/flags/cache" case.
 - `KeyValueStore` - typed `get`/`put` (`String`/`Int`/`Long`/`Boolean`) plus `observe*` `Flow`
   variants, `remove`, `clear`.
 - `AndroidKitStorage.createKeyValueStore(context, name): KeyValueStore` - the only way to obtain a
-  `KeyValueStore`. The underlying `DataStore` is never exposed.
+  `KeyValueStore`. The underlying `DataStore` is never exposed. Instances are memoized per `name`:
+  repeated calls with the same name return the same instance, so it's safe to call from multiple
+  places (DataStore itself crashes if two instances are ever created for one file - the factory
+  absorbs that constraint so you don't have to know about it).
 
 ## Usage
 

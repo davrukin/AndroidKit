@@ -94,7 +94,9 @@ See [PHILOSOPHY.md](PHILOSOPHY.md) for the full rationale; the mechanical rules:
 
 - Presenters are unit-tested with Molecule (`moleculeFlow { presenter.present(...) }`) and Turbine,
   asserting emitted `UiModel`s and event handling.
-- `:networking`/`:storage` data-layer tests use Turbine for `Flow` assertions and MockK for fakes.
+- `:networking`/`:storage` data-layer tests use Turbine for `Flow` assertions, and prefer real
+  implementations over mocks where cheap on the JVM (Ktor `MockEngine`, temp-file DataStore,
+  Robolectric only where a real `Context` is unavoidable).
 - `./gradlew detekt build testDebugUnitTest` must be green before every commit (`detekt` covers
   formatting - see `docs/ARCHITECTURE.md`).
 
