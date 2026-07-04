@@ -116,3 +116,18 @@ needs a fixup commit — the ordering/count is a guide, not a hard contract.
 - Uses `com.android.build.api.dsl.LibraryExtension` (not the older
   `com.android.build.gradle.LibraryExtension`) in the convention plugin - the public type this AGP
   alpha actually registers under.
+- **Dropped AGP from the alpha `9.3.0-alpha11` to stable `9.2.1`, and dropped the
+  `org.jlleitschuh.gradle.ktlint` plugin entirely in favor of detekt's `detekt-formatting`
+  ruleset.** This AGP series wires Kotlin support into `com.android.library` directly without
+  registering the `org.jetbrains.kotlin.android` plugin ID (confirmed identical on both the alpha
+  and the stable release, so this isn't an alpha-only quirk - explicitly re-applying that plugin
+  ID collides on the already-registered `kotlin` extension either way). ktlint-gradle's
+  per-source-set task registration depends on that ID being present via `pluginManager.withId`;
+  without it, `ktlintCheck` silently only checks build scripts and skips main Kotlin sources
+  entirely - verified by committing an obviously-malformatted line and confirming `ktlintCheck`
+  passed anyway. Switched to `io.gitlab.arturbosch.detekt:detekt-formatting` (ktlint's rules,
+  wrapped for detekt) plus `io.nlopez.compose.rules:detekt` (the detekt variant of compose-rules,
+  replacing the ktlint variant) - detekt scans source directories directly and isn't affected by
+  the missing plugin ID. Re-verified the same malformatted line is now caught
+  (`NoMultipleSpaces`). `compileSdk`/`targetSdk` bumped from 36 to 37 in the same pass, since
+  `androidx.core:core-ktx:1.19.0` requires compiling against API 37.
