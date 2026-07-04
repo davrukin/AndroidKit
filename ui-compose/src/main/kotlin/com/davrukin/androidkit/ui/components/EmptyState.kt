@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import com.davrukin.androidkit.ui.theme.AndroidKitTheme
 import com.davrukin.androidkit.ui.theme.LocalAndroidKitDimens
 
 /**
@@ -29,5 +31,13 @@ fun EmptyState(message: String, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
         )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun EmptyStatePreview() {
+    AndroidKitTheme {
+        EmptyState(message = "Nothing here yet")
     }
 }

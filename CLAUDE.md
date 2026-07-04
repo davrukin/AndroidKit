@@ -78,6 +78,10 @@ See [PHILOSOPHY.md](PHILOSOPHY.md) for the full rationale; the mechanical rules:
   deliberately bundle a sealed `Style` + `CompositionLocal` + provider composable + the component
   itself in one file (see [PHILOSOPHY.md](PHILOSOPHY.md)) — this is a documented exception, not a
   style violation, and `naming > MatchingDeclarationName` is disabled in `detekt.yml` to reflect it.
+- Every public composable in `:ui-compose` (and every screen in the sample app) has `@Preview`
+  functions in the same file covering its meaningful states - each style variant for
+  CompositionLocal-driven components, with/without optional slots for state components. Preview
+  functions are `private` and wrapped in `AndroidKitTheme` (or the app's own theme wrapper).
 - No narrating comments. Comment only non-obvious constraints or rationale. KDoc on public API
   surfaces (interfaces, factory functions, the Composable Presenter core types).
 - Style enforcement is mechanical wherever a check exists: detekt (`config/detekt/detekt.yml`,

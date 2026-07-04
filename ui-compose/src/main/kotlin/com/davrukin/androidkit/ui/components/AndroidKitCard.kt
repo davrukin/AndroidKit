@@ -1,16 +1,21 @@
 package com.davrukin.androidkit.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.davrukin.androidkit.ui.theme.AndroidKitTheme
+import com.davrukin.androidkit.ui.theme.LocalAndroidKitDimens
 
 /**
  * The variant an [AndroidKitCard] renders as. This is the CompositionLocal-driven black-box
@@ -75,6 +80,56 @@ fun AndroidKitCard(
                 border = BorderStroke(width = 1.dp, color = style.strokeColor),
                 content = { content() },
             )
+        }
+    }
+}
+
+@Composable
+private fun PreviewCardContent() {
+    Text(
+        text = "Card content",
+        modifier = Modifier.padding(LocalAndroidKitDimens.current.spacingLarge),
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitCardDefaultPreview() {
+    AndroidKitTheme {
+        AndroidKitCard {
+            PreviewCardContent()
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitCardElevatedPreview() {
+    AndroidKitTheme {
+        AndroidKitCard(style = AndroidKitCardStyle.Elevated) {
+            PreviewCardContent()
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitCardOutlinedPreview() {
+    AndroidKitTheme {
+        AndroidKitCard(style = AndroidKitCardStyle.Outlined(strokeColor = Color.Gray)) {
+            PreviewCardContent()
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitCardInheritedStylePreview() {
+    AndroidKitTheme {
+        ApplyAndroidKitCardStyle(style = AndroidKitCardStyle.Elevated) {
+            AndroidKitCard {
+                PreviewCardContent()
+            }
         }
     }
 }

@@ -9,6 +9,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.davrukin.androidkit.ui.theme.AndroidKitTheme
 
 /**
  * The variant an [AndroidKitButton] renders as - the same CompositionLocal-driven pattern as
@@ -76,5 +78,37 @@ fun AndroidKitButton(
                 content = { Text(text = text) },
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitButtonFilledPreview() {
+    AndroidKitTheme {
+        AndroidKitButton(text = "Filled", onClick = {})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitButtonOutlinedPreview() {
+    AndroidKitTheme {
+        AndroidKitButton(text = "Outlined", onClick = {}, style = AndroidKitButtonStyle.Outlined)
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitButtonTextPreview() {
+    AndroidKitTheme {
+        AndroidKitButton(text = "Text", onClick = {}, style = AndroidKitButtonStyle.Text)
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AndroidKitButtonDisabledPreview() {
+    AndroidKitTheme {
+        AndroidKitButton(text = "Disabled", onClick = {}, enabled = false)
     }
 }
