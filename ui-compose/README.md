@@ -38,7 +38,9 @@ ApplyAndroidKitCardStyle(style = AndroidKitCardStyle.Elevated) {
 - `AndroidKitCard` / `AndroidKitCardStyle` / `ApplyAndroidKitCardStyle`.
 - `AndroidKitButton` / `AndroidKitButtonStyle` / `ApplyAndroidKitButtonStyle`.
 - `LoadingIndicator`, `EmptyState`, `ErrorState` (plain params - no style variant; these have one
-  reasonable rendering).
+  reasonable rendering). `ErrorState`'s `retryLabel` is deliberately required with no default:
+  a reusable library must not bake in untranslatable English text, so the caller supplies a
+  localized string.
 
 ## Usage: wrap it, don't call it directly
 

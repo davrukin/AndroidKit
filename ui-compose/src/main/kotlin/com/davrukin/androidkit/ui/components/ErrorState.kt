@@ -13,11 +13,14 @@ import androidx.compose.ui.text.style.TextAlign
 import com.davrukin.androidkit.ui.theme.LocalAndroidKitDimens
 
 /**
- * A centered error message with an optional retry action.
+ * A centered error message with an optional retry action. [retryLabel] is a required parameter
+ * (no default) so callers must supply a localized string - a reusable library must not bake in
+ * untranslatable English text.
  */
 @Composable
 fun ErrorState(
     message: String,
+    retryLabel: String,
     modifier: Modifier = Modifier,
     onRetry: (() -> Unit)? = null,
 ) {
@@ -35,7 +38,7 @@ fun ErrorState(
         )
         if (onRetry != null) {
             AndroidKitButton(
-                text = "Retry",
+                text = retryLabel,
                 onClick = onRetry,
                 modifier = Modifier.padding(top = LocalAndroidKitDimens.current.spacingMedium),
                 style = AndroidKitButtonStyle.Text,
