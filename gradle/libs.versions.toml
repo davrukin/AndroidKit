@@ -31,6 +31,7 @@ espressoCore = "3.7.0"
 molecule = "2.2.0"
 turbine = "1.2.1"
 mockk = "1.14.6"
+robolectric = "4.16.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -77,6 +78,7 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 molecule-runtime = { group = "app.cash.molecule", name = "molecule-runtime", version.ref = "molecule" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 
 # Gradle plugin artifacts (for build-logic's own classpath, not applied directly by feature modules)
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
