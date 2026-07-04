@@ -75,11 +75,12 @@ Recorded here for traceability, not just in chat history:
 
 - [x] `chore: initialize git repository`
 - [x] `docs: add docs/PLAN.md`
-- [ ] `chore: add build-logic convention plugins`
-- [ ] `chore: expand version catalog for multi-module library`
-- [ ] `chore: scaffold :di module`
-- [ ] `feat: add :presentation-core module (Composable Presenter contract)`
-- [ ] `feat: add :networking module (Ktor-backed ApiClient)`
+- [x] `chore: expand version catalog for multi-module library`
+- [x] `chore: add build-logic convention plugins`
+- [x] `chore: add detekt config and editorconfig early` (pulled forward, see deviations log)
+- [x] `chore: scaffold :di module`
+- [x] `feat: add :presentation-core module (Composable Presenter contract)`
+- [x] `feat: add :networking module (Ktor-backed ApiClient)`
 - [ ] `feat: add :storage module (DataStore-backed KeyValueStore)`
 - [ ] `feat: add :analytics module (AnalyticsTracker/Logger)`
 - [ ] `feat: add :ui-compose module (parameterized theme + CompositionLocal-driven component variants)`
@@ -93,4 +94,25 @@ needs a fixup commit — the ordering/count is a guide, not a hard contract.
 
 ## Deviations log
 
-None yet.
+- `libs.versions.toml` was committed ahead of the `build-logic` convention plugins (swapping the
+  originally-listed commit order), since `build-logic`'s own build script needs to reference the
+  catalog to compile.
+- `config/detekt/detekt.yml` and `.editorconfig` were pulled forward from the final "mechanical
+  enforcement" commit to right after `build-logic`, since the `androidkit.library` convention
+  plugin already references `config/detekt/detekt.yml` - module builds would otherwise fail detekt
+  with a missing config file as soon as the first library module was added.
+- `:networking` does **not** have a Gradle project dependency on `:di`, despite the plan
+  describing one. `AndroidKitHttpClient.create` takes a plain `CoroutineDispatcher` parameter
+  (default `Dispatchers.IO`) instead - this keeps `:networking` buildable with zero required
+  inter-module dependencies. An app wiring `:di`'s `@IoDispatcher`-qualified dispatcher into the
+  `create(...)` call at its own Hilt `@Provides` site gets the identical effect without forcing
+  every `:networking` consumer to also pull in `:di`.
+- `build-logic/convention` uses `implementation(...)` (not `compileOnly`) for the AGP/Kotlin/
+  ktlint/detekt plugin jars - `compileOnly` left the convention plugin classes unable to resolve
+  those types at runtime when Gradle decorates the plugin class for a consuming module.
+- The `androidkit.library` convention plugin does not apply `org.jetbrains.kotlin.android`
+  explicitly - this AGP alpha registers Kotlin support itself, and double-applying it collides on
+  the `kotlin` extension name.
+- Uses `com.android.build.api.dsl.LibraryExtension` (not the older
+  `com.android.build.gradle.LibraryExtension`) in the convention plugin - the public type this AGP
+  alpha actually registers under.

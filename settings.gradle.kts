@@ -27,3 +27,4 @@ rootProject.name = "AndroidKit"
 include(":app")
 include(":di")
 include(":presentation-core")
+include(":networking")
