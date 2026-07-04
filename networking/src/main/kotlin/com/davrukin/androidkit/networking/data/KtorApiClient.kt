@@ -10,7 +10,9 @@ import io.ktor.client.request.request
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
+import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.JsonConvertException
 import io.ktor.util.reflect.TypeInfo
@@ -49,6 +51,10 @@ internal class KtorApiClient(
             httpClient.request(path) {
                 method = HttpMethod.Post
                 if (body != null) {
+                    // ContentNegotiation only serializes the body when the request declares a
+                    // content type matching a registered converter - without this, posting a
+                    // @Serializable object fails at runtime.
+                    contentType(ContentType.Application.Json)
                     setBody(body)
                 }
             }
