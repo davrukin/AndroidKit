@@ -56,7 +56,10 @@ Recorded here for traceability, not just in chat history:
 1. `:ui-compose` must **not** depend on `:presentation-core` — coupling the design system to the
    presenter contract would force every atom to accept a `UiModel`.
 2. Hilt/KSP scoping: only `:di` ships a Hilt module; `:networking`/`:storage`/`:analytics`/
-   `:navigation` stay DI-framework-agnostic; only `app` runs Hilt/KSP codegen.
+   `:navigation` stay DI-framework-agnostic. (Revised again after actually wiring the sample app:
+   `:di` itself needs `ksp` + `hilt-android-compiler`, not just `hilt-android` - see the deviations
+   log. Only `app` runs the Hilt Gradle plugin, but any module declaring its own `@Module` needs
+   KSP too.)
 3. `:networking` must declare `INTERNET`/`ACCESS_NETWORK_STATE` in its own manifest so consumers
    don't have to remember to.
 4. A `scripts/pre-commit` hook (ktlint/detekt/tests/assemble) is included, mirroring the reference
@@ -81,13 +84,13 @@ Recorded here for traceability, not just in chat history:
 - [x] `chore: scaffold :di module`
 - [x] `feat: add :presentation-core module (Composable Presenter contract)`
 - [x] `feat: add :networking module (Ktor-backed ApiClient)`
-- [ ] `feat: add :storage module (DataStore-backed KeyValueStore)`
-- [ ] `feat: add :analytics module (AnalyticsTracker/Logger)`
-- [ ] `feat: add :ui-compose module (parameterized theme + CompositionLocal-driven component variants)`
-- [ ] `feat: add :navigation module (AndroidKitNavigator wrapper)`
-- [ ] `feat: wire sample app to all library modules (Clean Architecture + Composable Presenter)`
+- [x] `feat: add :storage module (DataStore-backed KeyValueStore)`
+- [x] `feat: add :analytics module (AnalyticsTracker/Logger)`
+- [x] `feat: add :ui-compose module (parameterized theme + CompositionLocal-driven component variants)`
+- [x] `feat: add :navigation module (AndroidKitNavigator wrapper)`
+- [x] `feat: wire sample app to all library modules (Clean Architecture + Composable Presenter)`
 - [ ] `docs: add root README, CLAUDE.md, ARCHITECTURE.md, TESTING.md, PHILOSOPHY.md`
-- [ ] `chore: add .editorconfig, detekt config, and pre-commit hook`
+- [ ] `chore: add pre-commit hook` (`.editorconfig`/detekt config already added early)
 
 Adjacent steps may be squashed/split slightly during implementation if a module ends up trivial or
 needs a fixup commit — the ordering/count is a guide, not a hard contract.
@@ -120,6 +123,30 @@ needs a fixup commit — the ordering/count is a guide, not a hard contract.
   `:ui-compose` component files deliberately bundle a sealed `Style` + `CompositionLocal` +
   provider composable + the component itself in one file (the documented four-part pattern), so
   the file name legitimately won't match a single top-level declaration name.
+- **Hilt module scoping (from the critical review) was wrong in practice - reversed again.** The
+  critical review claimed only `app` needs the Hilt Gradle plugin/KSP, and `:di` only needs
+  `implementation(libs.hilt.android)`. Building the sample app proved this false: Dagger's Hilt
+  integration aggregates `@Module @InstallIn` metadata per-module at compile time (each module
+  needs its own annotation-processing pass to emit that metadata for later aggregation), so
+  `:di`'s `DispatcherModule` was invisible to `app`'s generated component and failed with
+  `[Dagger/MissingBinding]` until `:di` also applied `ksp` + `hilt-android-compiler`. **Fixed:**
+  `:di` now applies the `ksp` plugin and `ksp(libs.hilt.compiler)`, in addition to
+  `implementation(libs.hilt.android)`. `:networking`/`:storage`/`:analytics`/`:navigation` still
+  correctly need no Hilt dependency at all, since they don't declare their own `@Module` - the
+  app's own `appdi/` package does that binding instead.
+- Hilt 2.57.1 (this project's originally-catalogued version) doesn't support AGP 9 at all
+  (`Android BaseExtension not found` at plugin-apply time - a known, documented incompatibility).
+  Bumped to Hilt 2.60, the first release with real AGP 9 support. Also needed
+  `com.google.errorprone:error_prone_annotations` added to `app` - Hilt's AGP-9-generated component
+  code references `@CanIgnoreReturnValue` from that package, which isn't pulled in transitively.
+- Added `android.disallowKotlinSourceSets=false` to `gradle.properties` - AGP 9's built-in Kotlin
+  support rejects the classic `kotlin.sourceSets` DSL by default, but KSP (used by Hilt's compiler)
+  still adds its generated source directories that way; this is AGP's own documented escape hatch
+  until KSP's Gradle plugin catches up.
+- The app's own `di`/`ui.theme`/`ui.components`-shaped packages were renamed (`appdi`, `apptheme`)
+  to avoid colliding with the identically-named packages the library modules already occupy
+  (`com.davrukin.androidkit.di`, `com.davrukin.androidkit.ui.theme`) - both are legal Kotlin (packages
+  span compilation units freely) but confusing to read, so avoided rather than relied upon.
 - **Dropped AGP from the alpha `9.3.0-alpha11` to stable `9.2.1`, and dropped the
   `org.jlleitschuh.gradle.ktlint` plugin entirely in favor of detekt's `detekt-formatting`
   ruleset.** This AGP series wires Kotlin support into `com.android.library` directly without

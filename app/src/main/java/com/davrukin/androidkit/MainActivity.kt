@@ -4,44 +4,48 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.davrukin.androidkit.ui.theme.AndroidKitTheme
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.davrukin.androidkit.apptheme.AndroidKitSampleTheme
+import com.davrukin.androidkit.navigation.AndroidKitNavHost
+import com.davrukin.androidkit.navigation.rememberAndroidKitNavigator
+import com.davrukin.androidkit.presentation.greeting.GreetingPresenter
+import com.davrukin.androidkit.ui.about.AboutScreen
+import com.davrukin.androidkit.ui.greeting.GreetingScreen
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+/**
+ * The presenter is field-injected by Hilt directly into the Activity and passed down as a plain
+ * parameter - there is no `ViewModel` anywhere in this app, per the Composable Presenter pattern.
+ */
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-	override fun onCreate(savedInstanceState: Bundle?) {
-		super.onCreate(savedInstanceState)
-		enableEdgeToEdge()
-		setContent {
-			AndroidKitTheme {
-				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-					Greeting(
-						name = "Android",
-						modifier = Modifier.padding(innerPadding)
-					)
-				}
-			}
-		}
-	}
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-	Text(
-		text = "Hello $name!",
-		modifier = modifier
-	)
-}
+    @Inject
+    lateinit var greetingPresenter: GreetingPresenter
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-	AndroidKitTheme {
-		Greeting("Android")
-	}
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            AndroidKitSampleTheme {
+                val navController = rememberNavController()
+                val navigator = rememberAndroidKitNavigator(navController)
+
+                AndroidKitNavHost(startDestination = HomeRoute, navController = navController) {
+                    composable<HomeRoute> {
+                        val model = greetingPresenter.present(Unit)
+                        GreetingScreen(
+                            model = model,
+                            onOpenAbout = { navigator.navigate(AboutRoute) },
+                        )
+                    }
+                    composable<AboutRoute> {
+                        AboutScreen(onBack = navigator::navigateBack)
+                    }
+                }
+            }
+        }
+    }
 }
