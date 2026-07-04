@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.davrukin.androidkit.R
 import com.davrukin.androidkit.appcomponents.AndroidKitSampleButton
 import com.davrukin.androidkit.appcomponents.AndroidKitSampleLoadingIndicator
+import com.davrukin.androidkit.apptheme.AndroidKitSampleTheme
 import com.davrukin.androidkit.presentation.EventHandler
 import com.davrukin.androidkit.presentation.greeting.GreetingUiModel
 import com.davrukin.androidkit.ui.theme.LocalAndroidKitDimens
@@ -64,12 +65,29 @@ fun GreetingScreen(
 @Preview(showBackground = true)
 @Composable
 private fun GreetingScreenPreview() {
-    GreetingScreen(
-        model = GreetingUiModel(
-            greeting = "Hello from AndroidKit!",
-            isLoading = false,
-            eventHandler = EventHandler {},
-        ),
-        onOpenAbout = {},
-    )
+    AndroidKitSampleTheme {
+        GreetingScreen(
+            model = GreetingUiModel(
+                greeting = "Hello from AndroidKit!",
+                isLoading = false,
+                eventHandler = EventHandler {},
+            ),
+            onOpenAbout = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun GreetingScreenLoadingPreview() {
+    AndroidKitSampleTheme {
+        GreetingScreen(
+            model = GreetingUiModel(
+                greeting = "",
+                isLoading = true,
+                eventHandler = EventHandler {},
+            ),
+            onOpenAbout = {},
+        )
+    }
 }

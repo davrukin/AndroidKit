@@ -121,6 +121,30 @@ Accepted without change (with rationale): broad `Exception`→`Io` mapping in `K
 `fillMaxSize()` in full-screen state components, convention-plugin namespace vs. package
 mismatch, DataStore write failures propagating, and the AGP/Hilt/KSP pins already logged below.
 
+## Spec-conformance review (2026-07-04, second pass)
+
+A second review checked the code against every spec doc in the repo. Found and fixed:
+
+1. **`ApiClient` leaked Ktor's `TypeInfo` into the domain contract** — contradicting
+   ARCHITECTURE.md's "domain has zero framework imports" and PHILOSOPHY.md's "swap Ktor without
+   breaking a single consumer." The contract now carries stdlib `kotlin.reflect.KType`;
+   `KtorApiClient` converts to `TypeInfo` at the adapter boundary.
+2. **`:ui-compose` had zero `@Preview` functions** despite its original commit message claiming
+   them. Every component now has previews covering its meaningful states (all button/card style
+   variants including the environment-inherited one, error with/without retry, empty, loading),
+   and the rule is codified in CLAUDE.md. Sample-app screens got theme-wrapped previews too
+   (including a loading-state preview and the previously preview-less `AboutScreen`).
+3. **`docs/TESTING.md` was stale** (predated the networking/storage test suites; referenced a
+   nonexistent `ktlintCheck` task) — rewritten against reality. A Turbine `observeString` test was
+   added to `:storage` so the "Turbine for Flow assertions" claim is practiced, not aspirational.
+4. **`docs/PLAN.md`'s own module table said `:networking` → `:di`**, contradicting its deviations
+   log and ARCHITECTURE.md — fixed.
+5. **Unused dependencies removed**: MockK (declared, never used — CLAUDE.md updated to describe
+   the real convention: real implementations over mocks), `lifecycle-runtime-ktx`, and their
+   catalog entries.
+6. **`storage/README.md`** now documents the per-name factory memoization (promised in the first
+   review's fix plan, missed then).
+
 ## Deviations log
 
 - `libs.versions.toml` was committed ahead of the `build-logic` convention plugins (swapping the
