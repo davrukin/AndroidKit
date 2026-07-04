@@ -20,6 +20,11 @@ import kotlinx.serialization.json.Json
 /**
  * Factory for [ApiClient]. This is the only public entry point into `:networking` - the Ktor
  * client underneath is never exposed.
+ *
+ * Each call builds a new client with its own OkHttp connection/thread pools and no way to shut
+ * them down, so treat the result as app-scoped: create it once (e.g. a singleton binding in your
+ * DI graph, as the sample app's `NetworkModule` does) and reuse it, rather than calling `create`
+ * per request or per screen.
  */
 object AndroidKitHttpClient {
 

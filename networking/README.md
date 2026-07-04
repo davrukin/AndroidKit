@@ -31,4 +31,6 @@ when (val result = apiClient.get<UserDto>("/users/42")) {
 ```
 
 Wire it into your own DI graph rather than calling `create` at every call site - e.g. a Hilt
-`@Provides` in your app's own `di` module.
+`@Provides` in your app's own `di` module. **Treat the result as app-scoped:** each `create` call
+builds a new client with its own OkHttp connection/thread pools and no way to shut them down, so
+create it once as a singleton and reuse it - never per request or per screen.
