@@ -8,7 +8,9 @@ navigation logic with a fake.
 
 - `AndroidKitNavigator` - `navigate(route)`, `navigateBack()`, `navigateAndClearBackStack(route)`.
   `route` is any `@Serializable` type-safe route object (`androidx.navigation`'s type-safe
-  navigation).
+  navigation). `navigate` is single-top: navigating to the destination already on top of the
+  back stack refreshes its arguments instead of pushing a duplicate, so rapid repeated taps on
+  a forward/"Next" button cannot stack multiple copies of the same screen.
 - `AndroidKitNavHost(startDestination, navController, modifier, builder)` - thin wrapper over
   `NavHost`.
 - `rememberAndroidKitNavigator(navController): AndroidKitNavigator` - obtain a navigator backed by

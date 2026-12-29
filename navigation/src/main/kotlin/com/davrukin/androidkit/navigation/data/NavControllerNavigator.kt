@@ -12,7 +12,9 @@ internal class NavControllerNavigator(
 ) : AndroidKitNavigator {
 
     override fun navigate(route: Any) {
-        navController.navigate(route)
+        navController.navigate(route) {
+            launchSingleTop = true
+        }
     }
 
     override fun navigateBack() {
