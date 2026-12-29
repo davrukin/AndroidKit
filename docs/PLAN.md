@@ -92,6 +92,7 @@ Recorded here for traceability, not just in chat history:
 - [x] `feat: wire sample app to all library modules (Clean Architecture + Composable Presenter)`
 - [x] `docs: add root README, CLAUDE.md, ARCHITECTURE.md, TESTING.md, PHILOSOPHY.md`
 - [x] `chore: add pre-commit hook` (`.editorconfig`/detekt config already added early)
+- [x] `fix(navigation): make navigate single-top so rapid repeated forward taps cannot push duplicate destinations` (+ `NavControllerNavigatorTest`, Robolectric)
 
 Adjacent steps may be squashed/split slightly during implementation if a module ends up trivial or
 needs a fixup commit — the ordering/count is a guide, not a hard contract.

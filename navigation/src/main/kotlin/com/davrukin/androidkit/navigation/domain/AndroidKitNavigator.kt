@@ -8,6 +8,12 @@ package com.davrukin.androidkit.navigation.domain
  */
 interface AndroidKitNavigator {
 
+    /**
+     * Navigates to [route]. Single-top: if [route]'s destination is already on top of the back
+     * stack, no second copy is pushed (its arguments are refreshed instead), so rapid repeated
+     * calls - e.g. a double-tap on a "Next"/forward button before the first navigation has
+     * finished removing the previous screen - navigate once, not once per tap.
+     */
     fun navigate(route: Any)
 
     fun navigateBack()
